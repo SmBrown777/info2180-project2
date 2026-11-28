@@ -1,0 +1,49 @@
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+header{
+    background-color: #131425;
+    color: white;
+    padding: 5px;
+    padding-left: 35px;
+}
+
+/*login page*/
+
+.loginForm{
+    text-align: center;
+}
+
+.loginForm .error{
+    color: red;
+    text-align: center;
+}
+.loginForm input{
+    margin-bottom: 25px;
+    width: 350px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid lightgray;
+    padding-left: 10px;
+}
+
+.loginBtn{
+    width: 350px;
+    height: 30px;
+    background-color: #3e0fcc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.loginBtn:hover{
+    background-color: #25038d;
+    transition: ease-in-out 0.5s;
+}
+
+.loginFooter{
+    text-align: center;
+    border-top: 1px solid lightgray;
+    margin-top: 40px;
+    color: rgb(129, 126, 126);
+}
