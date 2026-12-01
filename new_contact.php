@@ -3,6 +3,10 @@ require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/layout.php';
 require_once __DIR__ . '/db.php';
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $conn->set_charset('utf8mb4');
 $users = $conn->query(
     'SELECT id, firstname, lastname
@@ -17,7 +21,11 @@ ob_start();
 </div>
 
 <div class="card">
-    <form id="new-contact-form" method="post">
+    <div id="message" role="alert"></div>
+
+    <form id="new-contact-form" action="create_contact.php" method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+
         <div class="grid">
             <label>Title
                 <select name="title">
@@ -66,7 +74,7 @@ ob_start();
         </div>
 
         <div class="actions">
-            <button type="submit" disabled>Save</button>
+            <button type="submit">Save</button>
         </div>
     </form>
 </div>

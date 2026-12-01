@@ -25,8 +25,7 @@ async function loadPage(url, addToHistory) {
 }
 
 // Show success or error feedback above the form.
-function showMessage(type, lines) {
-    const box = document.querySelector('#message');
+function showMessage(box, type, lines) {
     box.className = type;
     box.replaceChildren(...lines.map(function (line) {
         const paragraph = document.createElement('p');
@@ -50,11 +49,12 @@ window.addEventListener('popstate', function () {
 
 document.addEventListener('submit', async function (event) {
     const form = event.target;
-    if (form.id !== 'new-user-form') {
+    if (!form.matches('#new-user-form, #new-contact-form')) {
         return;
     }
     event.preventDefault();
 
+    const box = document.querySelector('#message');
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
 
@@ -73,12 +73,12 @@ document.addEventListener('submit', async function (event) {
         const result = await response.json();
         if (result.success) {
             form.reset();
-            showMessage('success', [result.message]);
+            showMessage(box, 'success', [result.message]);
         } else {
-            showMessage('error', result.errors);
+            showMessage(box, 'error', result.errors);
         }
     } catch (error) {
-        showMessage('error', ['Something went wrong. Please try again.']);
+        showMessage(box, 'error', ['Something went wrong. Please try again.']);
     } finally {
         button.disabled = false;
     }
