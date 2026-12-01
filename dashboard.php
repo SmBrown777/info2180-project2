@@ -38,7 +38,11 @@ while ($contact = $result->fetch_assoc()) {
         . '</tr>';
 }
 
-$content = "<h1>Dashboard</h1><p>Contacts: $total</p>";
+$content = '<div class="page-title">
+    <h1>Dashboard</h1>
+    <a class="button" href="new_contact.php" data-ajax>Add New Contact</a>
+</div>';
+$content .= "<p>Contacts: $total</p>";
 
 $content .= '<p>Filter by:
     <a href="dashboard.php" data-ajax>All Contacts</a>
