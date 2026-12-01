@@ -4,7 +4,7 @@ require_once __DIR__ . '/layout.php';
 require_once __DIR__ . '/db.php';
 
 $filter = $_GET['filter'] ?? '';
-$sql = 'SELECT title, firstname, lastname, email, company, type FROM Contacts';
+$sql = 'SELECT id, title, firstname, lastname, email, company, type FROM Contacts';
 
 if ($filter === 'assigned-to-me') {
     $userId = $_SESSION['user_id'];
@@ -34,7 +34,7 @@ while ($contact = $result->fetch_assoc()) {
         . '<td>' . e($contact['email']) . '</td>'
         . '<td>' . e($contact['company']) . '</td>'
         . '<td>' . e($contact['type']) . '</td>'
-        . '<td></td>'
+        . '<td><a href="contact_details.php?id=' . $contact['id'] . '">View</a></td>'
         . '</tr>';
 }
 
