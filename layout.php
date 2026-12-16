@@ -22,8 +22,8 @@ function render_page($title, $content) {
     <header>&#128044; Dolphin CRM</header>
     <div class="wrapper">
         <nav>
-            <a href="dashboard.php">Home</a>
-            <a href="new_contact.php">New Contact</a>
+            <a href="dashboard.php" data-ajax>Home</a>
+            <a href="new_contact.php" data-ajax>New Contact</a>
             <a href="users.php" data-ajax>Users</a>
             <hr>
             <a href="logout.php">Logout</a>

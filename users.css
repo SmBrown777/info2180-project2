@@ -168,3 +168,41 @@ th {
         grid-template-columns: 1fr;
     }
 }
+
+/* Contact details page */
+
+.contact-card {
+    margin-top: 20px;
+}
+
+.contact-card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+}
+
+.detail-grid p {
+    margin: 5px 0;
+}
+
+.detail-grid strong {
+    color: #374151;
+}
+
+.error-message {
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+    .detail-grid{
+        grid-template-columns: 1fr;
+    }
+}

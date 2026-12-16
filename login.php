@@ -36,6 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_SESSION['email'] = $user['email'];
                 $_SESSION['role'] = $user['role'];
 
+                if (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+                    header('Content-Type: application/json');
+                    echo json_encode(['success' => true]);
+                    exit();
+                }
                 header("Location: dashboard.php");
                 exit();
 
@@ -48,6 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         $stmt->close();
     }
+
+    if (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+        header('Content-Type: application/json');
+        echo json_encode(['success' => false, 'message' => $error]);
+        exit();
+    }
 }
 
 ?>
@@ -57,7 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title> User Login</title>
+    <title>User Login</title>
+    <script src="users.js" defer></script>
 </head>
 <body>
     <header>
@@ -72,11 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <br>
         <button type="submit" class="loginBtn">Login</button>
         <br>
-        <?php if (!empty($error)): ?>
-            <p class="error">
-                <?= htmlspecialchars($error)?>
-            </p>
-        <?php endif; ?>
+        <p class="error" role="alert"><?= htmlspecialchars($error) ?></p>
 
     </form>
 
