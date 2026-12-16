@@ -1,6 +1,7 @@
 <?php
 require_once 'auth.php';
 require_once 'db.php';
+require_once 'contact_timestamp.php';
 
 header('Content-Type: application/json');
 
@@ -24,6 +25,15 @@ if ($comment === ''){
     exit();
 }
 
+$check = $conn->prepare("SELECT id FROM Contacts WHERE id = ?");
+$check->bind_param('i', $contactId);
+$check->execute();
+
+if ($check->get_result()->num_rows === 0) {
+    echo json_encode(['success' => false, 'message' => 'Contact not found.']);
+    exit();
+}
+
 $sql = "INSERT INTO Notes (contact_id, comment, created_by)
         VALUES (?, ?, ?)";
 
@@ -40,6 +50,7 @@ if ($stmt->execute()) {
 
     echo json_encode([
         'success' => true,
+        'updated_at' => contactUpdatedAt($conn, $contactId),
         'message' => 'Note added successfully.'
     ]);
 

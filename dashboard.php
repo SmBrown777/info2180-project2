@@ -29,12 +29,13 @@ $rows = '';
 while ($contact = $result->fetch_assoc()) {
     $name = trim($contact['title'] . ' ' . $contact['firstname'] . ' ' . $contact['lastname']);
 
+    $url = 'contact_details.php?id=' . (int) $contact['id'];
     $rows .= '<tr>'
-        . '<td>' . e($name) . '</td>'
+        . '<td><a href="' . $url . '" data-ajax>' . e($name) . '</a></td>'
         . '<td>' . e($contact['email']) . '</td>'
         . '<td>' . e($contact['company']) . '</td>'
         . '<td>' . e($contact['type']) . '</td>'
-        . '<td><a href="contact_details.php?id=' . $contact['id'] . '">View</a></td>'
+        . '<td><a href="' . $url . '" data-ajax>View</a></td>'
         . '</tr>';
 }
 

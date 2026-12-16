@@ -1,4 +1,4 @@
-// AJAX for the user management pages (no full page refreshes).
+// AJAX navigation and forms for Dolphin CRM.
 // Events are attached to document, so they keep working after content is swapped.
 
 // Load a page and swap only its main content into the current page.
@@ -14,12 +14,20 @@ async function loadPage(url, addToHistory) {
             return;
         }
 
-        document.querySelector('#content').innerHTML = content.innerHTML;
-        document.title = page.title;
-        loadNotes();
-        if (addToHistory) {
-            history.pushState(null, '', url);
+        if (document.querySelector('.loginForm')) {
+            // Login has no sidebar or main content area yet.
+            document.querySelector('link[rel="stylesheet"]').href = 'users.css';
+            document.body.replaceChildren(...page.body.children);
+            history.replaceState(null, '', url);
+        } else {
+            document.querySelector('#content').innerHTML = content.innerHTML;
+            if (addToHistory) {
+                history.pushState(null, '', url);
+            }
         }
+        document.title = page.title;
+        // Notes use the contact ID from the new URL.
+        loadNotes();
     } catch (error) {
         window.location.href = url;
     }
@@ -50,6 +58,31 @@ window.addEventListener('popstate', function () {
 
 document.addEventListener('submit', async function (event) {
     const form = event.target;
+    if (form.matches('.loginForm')) {
+        event.preventDefault();
+        const button = form.querySelector('button');
+        const error = form.querySelector('.error');
+        button.disabled = true;
+        try {
+            const response = await fetch('login.php', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(form)
+            });
+            const result = await response.json();
+            if (result.success) {
+                await loadPage('dashboard.php', false);
+            } else {
+                error.textContent = result.message;
+            }
+        } catch (err) {
+            error.textContent = 'Unable to log in. Please try again.';
+        } finally {
+            button.disabled = false;
+        }
+        return;
+    }
+
     if (!form.matches('#new-user-form, #new-contact-form')) {
         return;
     }
@@ -85,6 +118,13 @@ document.addEventListener('submit', async function (event) {
     }
 });
 
+function showContactUpdate(message, result) {
+    if (!message.isConnected) return;
+    showMessage(message, 'success', [result.message]);
+    const timestamp = message.closest('#content').querySelector('#last-updated');
+    timestamp.textContent = result.updated_at;
+}
+
 /* Assign Me */
 
 document.addEventListener('click', async function (event) {
@@ -115,7 +155,7 @@ document.addEventListener('click', async function (event) {
             const assignedDetails = button.parentElement;
             assignedDetails.querySelectorAll('p')[1].textContent = result.name;
 
-            showMessage(message, 'success', [result.message]);
+            showContactUpdate(message, result);
         } else {
             showMessage(message, 'error', [result.message]);
         }
@@ -157,7 +197,7 @@ document.addEventListener('change', async function (event) {
         const result = await response.json();
 
         if (result.success) {
-            showMessage(message, 'success', [result.message]);
+            showContactUpdate(message, result);
         } else {
             showMessage(message, 'error', [result.message]);
         }
@@ -249,7 +289,7 @@ document.addEventListener('submit', async function (event){
 
         if (result.success) {
             form.reset();
-            showMessage(message, 'success', [result.message]);
+            showContactUpdate(message, result);
             loadNotes();
         } else {
             showMessage(message, 'error', [result.message]);

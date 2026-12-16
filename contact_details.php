@@ -41,7 +41,7 @@ $name = trim(
 $content = '
 <div class="page-title">
     <h1>Contact Details</h1>
-    <a href="dashboard.php" class="button">Back to Dashboard</a>
+    <a href="dashboard.php" class="button" data-ajax>Back to Dashboard</a>
 </div>
 
 <div class="card contact-card">
@@ -102,7 +102,7 @@ $content = '
 
         <div>
             <p><strong>Last Updated:</strong></p>
-            <p>' . e($contact['updated_at']) . '</p>
+            <p id="last-updated">' . e($contact['updated_at']) . '</p>
         </div>
 
     </div>

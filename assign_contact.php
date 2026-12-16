@@ -1,6 +1,7 @@
 <?php
 require_once 'auth.php';
 require_once 'db.php';
+require_once 'contact_timestamp.php';
 
 header('Content-Type: application/json');
 
@@ -25,6 +26,7 @@ $stmt->bind_param('ii', $userId, $contactId);
 if ($stmt->execute() && $stmt->affected_rows > 0) {
     echo json_encode([
         'success' => true,
+        'updated_at' => contactUpdatedAt($conn, $contactId),
         'message' => 'Contact assigned to you successfully.',
         'name' => $_SESSION['firstname'] . ' ' . $_SESSION['lastname']
     ]);
@@ -37,6 +39,7 @@ if ($stmt->execute() && $stmt->affected_rows > 0) {
     if ($check->get_result()->num_rows > 0) {
         echo json_encode([
             'success' => true,
+            'updated_at' => contactUpdatedAt($conn, $contactId),
             'message' => 'This contact is already assigned to you.',
             'name' => $_SESSION['firstname'] . ' ' . $_SESSION['lastname']
         ]);

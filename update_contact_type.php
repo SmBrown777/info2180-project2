@@ -1,6 +1,7 @@
 <?php
 require_once 'auth.php';
 require_once 'db.php';
+require_once 'contact_timestamp.php';
 
 header('Content-Type: application/json');
 
@@ -33,6 +34,7 @@ $stmt->bind_param('si', $type, $contactId);
 if ($stmt->execute()) {
     echo json_encode([
         'success' => true,
+        'updated_at' => contactUpdatedAt($conn, $contactId),
         'message' => 'Contact type updated successfully.'
     ]);
 } else {
