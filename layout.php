@@ -24,7 +24,9 @@ function render_page($title, $content) {
         <nav>
             <a href="dashboard.php" data-ajax>Home</a>
             <a href="new_contact.php" data-ajax>New Contact</a>
-            <a href="users.php" data-ajax>Users</a>
+            <?php if ($_SESSION['role'] === 'Admin'): ?>
+                <a href="users.php" data-ajax>Users</a>
+            <?php endif; ?>
             <hr>
             <a href="logout.php">Logout</a>
         </nav>
